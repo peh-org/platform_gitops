@@ -130,7 +130,7 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: platform-services-database
+  name: platform-services-cnpg-helm
   namespace: flux-system
 spec:
   dependsOn:
@@ -139,7 +139,24 @@ spec:
   sourceRef:
     kind: GitRepository
     name: platform-services
-  path: ./environments/sandbox/secrets
+  path: ./environments/sandbox/cnpg-helm
+  interval: 1m
+  timeout: 10m0s
+  prune: true
+  wait: true
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: platform-services-cloudnative-pg-operator
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: platform-services-cnpg-helm
+  sourceRef:
+    kind: GitRepository
+    name: platform-services
+  path: ./environments/sandbox/cloudnative-pg-operator
   interval: 1m
   timeout: 10m0s
   prune: true
