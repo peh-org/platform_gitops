@@ -181,6 +181,43 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
+  name: platform-services-monitoring
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: platform-services-base
+    - name: platform-services-secrets
+  sourceRef:
+    kind: GitRepository
+    name: platform-services
+  path: ./environments/sandbox/monitoring
+  interval: 1m
+  timeout: 30m0s
+  prune: true
+  wait: true
+# ---
+# apiVersion: kustomize.toolkit.fluxcd.io/v1
+# kind: Kustomization
+# metadata:
+#   name: platform-services-monitoring-config
+#   namespace: flux-system
+# spec:
+#   dependsOn:
+#     - name: platform-services-base
+#     - name: platform-services-secrets
+#     - name: platform-services-monitoring
+#   sourceRef:
+#     kind: GitRepository
+#     name: platform-services
+#   path: ./environments/sandbox/monitoring
+#   interval: 1m
+#   timeout: 30m0s
+#   prune: true
+#   wait: true
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
   name: platform-services-cnpg-helm
   namespace: flux-system
 spec:
