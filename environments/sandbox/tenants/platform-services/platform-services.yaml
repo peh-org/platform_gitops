@@ -206,7 +206,7 @@ spec:
     - name: platform-services-base
     - name: platform-services-secrets
     - name: platform-services-monitoring
-    - name: platform-services-gatekeeper    # required for PodMonitor and PrometheusRules
+    - name: platform-services-gatekeeper-operator    # required for PodMonitor and PrometheusRules
     - name: platform-services-eso           # required for PodMonitor and PrometheusRules
   sourceRef:
     kind: GitRepository
