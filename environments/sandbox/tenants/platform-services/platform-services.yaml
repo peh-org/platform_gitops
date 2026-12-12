@@ -209,7 +209,7 @@ spec:
   sourceRef:
     kind: GitRepository
     name: platform-services
-  path: ./environments/sandbox/monitoring
+  path: ./environments/sandbox/monitoring/config
   interval: 1m
   timeout: 30m0s
   prune: true
