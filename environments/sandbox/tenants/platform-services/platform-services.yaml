@@ -277,7 +277,6 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-    - name: platform-services-namespaces
     - name: platform-services-base
   sourceRef:
     kind: GitRepository
