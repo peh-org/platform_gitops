@@ -300,7 +300,7 @@ spec:
   sourceRef:
     kind: GitRepository
     name: platform-services
-  path: ./environments/sandbox/litellm-data
+  path: ./environments/sandbox/litellm/prereqs
   interval: 1m
   timeout: 10m0s
   prune: true
@@ -317,7 +317,7 @@ spec:
   sourceRef:
     kind: GitRepository
     name: platform-services
-  path: ./environments/sandbox/ollama-helm
+  path: ./environments/sandbox/litellm/helm
   interval: 1m
   timeout: 10m0s
   prune: true
