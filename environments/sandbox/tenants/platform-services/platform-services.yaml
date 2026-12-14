@@ -269,3 +269,56 @@ spec:
   timeout: 10m0s
   prune: true
   wait: true
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: platform-services-ollama-helm
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: platform-services-namespaces
+    - name: platform-services-base
+  sourceRef:
+    kind: GitRepository
+    name: platform-services
+  path: ./environments/sandbox/ollama-helm
+  interval: 1m
+  timeout: 10m0s
+  prune: true
+  wait: true
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: platform-services-litellm-data
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: platform-services-cloudnative-pg-operator
+    - name: platform-services-secrets
+  sourceRef:
+    kind: GitRepository
+    name: platform-services
+  path: ./environments/sandbox/litellm-data
+  interval: 1m
+  timeout: 10m0s
+  prune: true
+  wait: true
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: platform-services-litellm-helm
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: platform-services-litellm-data
+  sourceRef:
+    kind: GitRepository
+    name: platform-services
+  path: ./environments/sandbox/ollama-helm
+  interval: 1m
+  timeout: 10m0s
+  prune: true
+  wait: true
