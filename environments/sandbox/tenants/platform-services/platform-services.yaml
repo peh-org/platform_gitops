@@ -296,6 +296,7 @@ spec:
   dependsOn:
     - name: platform-services-cloudnative-pg-operator
     - name: platform-services-secrets
+    - name: platform-services-ollama-helm
   sourceRef:
     kind: GitRepository
     name: platform-services
